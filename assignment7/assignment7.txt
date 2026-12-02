@@ -1,0 +1,85 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+
+\title{assignment 7}
+\author{ethan cave}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Part one: Summarizing different techniques for taking numerical derivatives}
+Suppose that $f$ is a smooth function and its values are known on a grid with spacing $h$. Three ways to estimate the slope at $x$ are
+\begin{enumerate}
+    \item Forward difference: $[f(x+h)-f(x)]/h$, useful at the left edge of a grid.
+    \item Backward difference: $[f(x)-f(x-h)]/h$, useful at the right edge.
+    \item Central difference: $[f(x+h)-f(x-h)]/(2h)$, useful at interior points.
+\end{enumerate}
+The first two estimates have error $O(h)$. Sampling on both sides lets us cancel another Taylor term.
+\subsection{Central difference}
+Expanding about $x$ with Taylor expansion gives
+\[
+ f(x \pm h)=f(x) \pm hf'(x)+\frac{h^2}{2}f''(x)
+ \pm\frac{h^3}{6}f'''(x)+\frac{h^4}{24}f^{(4)}(x) \pm O(h^5).
+\]
+Subtracting these series and then dividing by $2h$ gives us:
+\[
+ \frac{f(x+h)-f(x-h)}{2h}=f'(x)+\frac{h^2}{6}f'''(x)+O(h^4).
+\]
+
+\subsection{Third order differencing}
+To isolate $f'''(x)$ we need two expansions, $\pm h$ and $\pm 2h$
+our first equations give us:
+
+$$f(x \pm h) = f(x) \pm h f'(x) + \frac{h^2}{2!} f''(x) \pm \frac{h^3}{3!} f'''(x) + \frac{h^4}{4!} f^{(4)}(x) \pm \frac{h^5}{5!} f^{(5)}(x) + \mathcal{O}(h^6)$$
+
+our second equations give us:
+
+$$f(x \pm 2h) = f(x) \pm 2h f'(x) + \frac{(2h)^2}{2!} f''(x) \pm \frac{(2h)^3}{3!} f'''(x) + \frac{(2h)^4}{4!} f^{(4)}(x) \pm \frac{(2h)^5}{5!} f^{(5)}(x) + \mathcal{O}(h^6)$$
+
+multiplying the inner pair by 2 and subtracting it from the outer pair, then dividing both sides by $2h^3$ gives us:
+$$\bigl[f(x + 2h) - f(x - 2h)\bigr] - 2\bigl[f(x + h) - f(x - h)\bigr] = 2h^3 f'''(x) + \frac{h^5}{2} f^{(5)}(x) + \mathcal{O}(h^7)$$
+
+$$f'''(x) = \frac{f(x + 2h) - 2f(x + h) + 2f(x - h) - f(x - 2h)}{2h^3} + \mathcal{O}(h^2)$$
+
+which is our third order differencing formula.
+
+\section{Harmonic oscillators and damping}
+When discussing harmonic oscillators and their damping factors there are multiple types of damping to be made aware of:
+
+\begin{enumerate}
+    \item $C^2=0$ (no damping)
+    \item $C^2=4k/m$ (Critically damped)
+    \item $C^2 < 4k/m$ (Underdamped)
+    \item $C^2 > 4k/m$ (Overdamped)
+\end{enumerate}
+\subsection{plots and explanations}
+For the Underdamped case the plot looks like:
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Underdamped_oscillator.png}
+    \caption{An underdamped oscillator is a type of damped oscillator that is damped in a way such that it still has periodic motion and can do cycles before damping out completely.}
+    \label{fig:placeholder}
+\end{figure}
+For the Undamped case the plot looks like:
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Undamped_oscillator.png}
+    \caption{An undamped oscillator is a oscillator that does not experience a damping force, this oscillator will keep going at a uniform motion forever as it is an isolated system.}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Critically_damped_oscillator.png}
+    \caption{Whenever an oscillator is critically damped it approaches to 0 faster then any other type in one period.}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Overdamped_oscillator.png}
+    \caption{Whenever an oscillator is overdamped damped it approaches to 0 in one period, but at a slower pace then the critcally damped oscillator.}
+    \label{fig:placeholder}
+\end{figure}
+\end{document}
+
